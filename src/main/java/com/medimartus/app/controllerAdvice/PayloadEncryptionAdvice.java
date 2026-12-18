@@ -1,7 +1,9 @@
+/*
 package com.medimartus.app.controllerAdvice;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.medimartus.app.config.AesGcmUtil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpInputMessage;
@@ -23,13 +25,10 @@ import java.util.Base64;
 @RestControllerAdvice
 public class PayloadEncryptionAdvice extends RequestBodyAdviceAdapter implements ResponseBodyAdvice<Object> {
 
-    private final ObjectMapper objectMapper;
+    @Autowired
+    private ObjectMapper objectMapper;
     // In production, decrypt this per-request using your RSA Private Key from a header
     private final byte[] staticDemoAesKey = Base64.getDecoder().decode("YOUR_32_BYTE_BASE64_AES_KEY==");
-
-    public PayloadEncryptionAdvice(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
 
     // 1. Decrypt Incoming Request Body
     @Override
@@ -79,3 +78,4 @@ public class PayloadEncryptionAdvice extends RequestBodyAdviceAdapter implements
     }
 }
 
+*/

@@ -10,3 +10,14 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: validate
+# root starting url
+server:
+  servlet:
+    context-path: /api
+# google captcha
+google:
+  recaptcha:
+    key: 6LfzQksuAAAAAOzofhetVW_lU4CRZclkBHiyx_bT
+    secret: 6LfzQksuAAAAACmSUgl7fK2cGV_8vs7fUa0tDSnv
+    verify-url: https://www.google.com/recaptcha/api/siteverify
+    score-threshold: 0.5 # Used only for reCAPTCHA v3

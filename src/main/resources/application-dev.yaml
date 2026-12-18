@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: medimartus
+  datasource:
+    url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: AbCd@#123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  # csv
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# root starting url
+server:
+  servlet:
+    context-path: /api
+# google captcha
+google:
+  recaptcha:
+    key: 6LdjRUsuAAAAANHttBeCIioZRsCQ8glp6oaU1ATS
+    secret: 6LdjRUsuAAAAAMwUUk9E-SnZI0SVI1aPyTsBA-xQ
+    verify-url: https://www.google.com/recaptcha/api/siteverify
+    score-threshold: 0.5 # Used only for reCAPTCHA v3
+

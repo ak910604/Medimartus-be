@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
-import org.springframework.data.annotation.Id;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -38,8 +38,9 @@ public class MobileLoginEntity {
     private LocalDateTime otpExpiresAt;
 
     @Column(name = "is_verified", nullable = false)
-    private Boolean isVerified = false;
+    private boolean isVerified = false;
 
+    @UpdateTimestamp
     @Column(name = "last_login")
     private LocalDateTime lastLogin;
 

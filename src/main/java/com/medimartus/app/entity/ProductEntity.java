@@ -1,5 +1,6 @@
 package com.medimartus.app.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.opencsv.bean.CsvBindByName;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,6 +29,7 @@ public class ProductEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
+    @JsonIgnore
     private Integer id;
 
     @CsvBindByName(column = "brand_name")
@@ -102,10 +104,12 @@ public class ProductEntity {
     @Column(name = "common_health_issue")
     private String commonHealthIssue;
 
+    @JsonIgnore
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @JsonIgnore
     @UpdateTimestamp
     @Column(name = "updated_at", updatable = false)
     private LocalDateTime updatedAt;

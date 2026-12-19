@@ -84,6 +84,10 @@ public class ProductEntity {
     @Column(name = "product_details", columnDefinition = "TEXT")
     private String productDetails;
 
+    @CsvBindByName(column = "product_key")
+    @Column(name = "product_key", columnDefinition = "TEXT", unique = true, nullable = false)
+    private String productKey;
+
     @CsvBindByName(column = "sku")
     @Column(name = "sku")
     private String sku;

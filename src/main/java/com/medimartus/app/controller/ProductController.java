@@ -1,5 +1,6 @@
 package com.medimartus.app.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.medimartus.app.dto.product.ProductRequest;
 import com.medimartus.app.entity.ProductEntity;
 import com.medimartus.app.service.ProductCsvService;
@@ -56,19 +57,21 @@ public class ProductController {
         }
     }
 
-    @GetMapping("/by-name")
-    public ResponseEntity<?> getByCompleteProductName(@RequestParam("name") String name) {
+    @GetMapping("/by-key")
+    public ResponseEntity<?> getByCompleteProductName(@RequestParam("key") String key) {
         try {
-            ProductEntity products = productService.getProductsByExactName(name);
+            ProductEntity products = productService.getProductsByExactKey(key);
             if (null == products) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(Map.of("message", "No product found with exact name: " + name));
+                        .body(Map.of("message", "No product found with exact name: " + key));
             }
             return ResponseEntity.ok(Map.of(
                     "data", products
             ));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
         }
     }
 }

@@ -14,5 +14,7 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Integer>
     List<ProductEntity> findTop15ByProductNameContainingIgnoreCaseOrderByPriorityAsc(String trim);
 
     ProductEntity findByProductNameIgnoreCase(String trim);
+
+    ProductEntity findByProductKey(String productKey);
 }
 

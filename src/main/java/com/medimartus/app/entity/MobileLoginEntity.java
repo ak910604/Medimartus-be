@@ -28,6 +28,12 @@ public class MobileLoginEntity {
     @Column(name = "mobile_number", nullable = false, unique = true, length = 15)
     private String mobileNumber;
 
+    @Column(name = "full_name", unique = true, length = 15)
+    private String fullName;
+
+    @Column(name = "email", nullable = false, unique = true, length = 15)
+    private String email;
+
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 

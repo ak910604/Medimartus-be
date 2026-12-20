@@ -1,5 +1,6 @@
 package com.medimartus.app.dao;
 
+import com.medimartus.app.dto.google.GoogleSignInResponse;
 import com.medimartus.app.dto.login.LoginRequest;
 import com.medimartus.app.entity.MobileLoginEntity;
 import com.medimartus.app.repository.MobileLoginRepo;
@@ -17,13 +18,19 @@ public class MobileLoginDao {
     @Autowired
     private PasswordHashService passwordHashService;
 
-    public String addMobileLoginData(LoginRequest loginRequest) {
+    public GoogleSignInResponse addMobileLoginData(LoginRequest loginRequest) {
         String hash = passwordHashService.hashPassword(loginRequest.getMobileNumber());
         String otp = "123456";
-        mobileLoginRepo.save(MobileLoginEntity.builder().mobileNumber(loginRequest.getMobileNumber())
+        MobileLoginEntity mobileLoginEntity = mobileLoginRepo.save(MobileLoginEntity.builder().mobileNumber(loginRequest.getMobileNumber())
                 .passwordHash(hash).otpCode(otp).otpExpiresAt(LocalDateTime.now().plusMinutes(1))
                 .countryCode("+91").build());
-        return hash;
+        return new GoogleSignInResponse(
+                mobileLoginEntity.getUserId(),
+                mobileLoginEntity.getEmail(),
+                mobileLoginEntity.getFullName(),
+                "",
+                "",
+                "Customer");
     }
 
     public Optional<MobileLoginEntity> getMobileLoginData(String mobileNumber, LocalDateTime now) {

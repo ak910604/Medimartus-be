@@ -24,7 +24,7 @@ spring:
       ssl:
         enabled: false
       password:
-# cache ttl default 3 & 60 days
+# cache ttl default 30 & 60 days
 cache:
   product:
     ttl: 30
@@ -43,3 +43,9 @@ google:
     secret: 6LfzQksuAAAAACmSUgl7fK2cGV_8vs7fUa0tDSnv
     verify-url: https://www.google.com/recaptcha/api/siteverify
     score-threshold: 0.5 # Used only for reCAPTCHA v3
+  oauth:
+    client-id: 804442252640-tdjou8vrcsak16mnfaqr3eslnheaj9t5.apps.googleusercontent.com
+# jwt token
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration-ms: 86400000

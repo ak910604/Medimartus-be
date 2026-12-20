@@ -1,6 +1,7 @@
 package com.medimartus.app.service;
 
 import com.medimartus.app.dao.MobileLoginDao;
+import com.medimartus.app.dto.google.GoogleSignInResponse;
 import com.medimartus.app.dto.login.LoginRequest;
 import com.medimartus.app.dto.login.LoginResponse;
 import com.medimartus.app.dto.validate.ValidateRequest;
@@ -20,11 +21,11 @@ public class MobileLoginService {
     @Autowired
     private PasswordHashService passwordHashService;
 
-    public LoginResponse getAuthentication(LoginRequest loginRequest) {
-        return LoginResponse.builder().hash(mobileLoginDao.addMobileLoginData(loginRequest)).build();
+    public GoogleSignInResponse authentication(LoginRequest loginRequest) {
+        return mobileLoginDao.addMobileLoginData(loginRequest);
     }
 
-    public @Nullable String getAuthenticate(ValidateRequest validateRequest) {
+    public String getAuthenticate(ValidateRequest validateRequest) {
         Optional<MobileLoginEntity> mobileLoginEntity = mobileLoginDao.getMobileLoginData(validateRequest.getMobileNumber(), LocalDateTime.now(ZoneOffset.UTC));
         if (mobileLoginEntity.isPresent() && validateRequest.getOtp().equals(mobileLoginEntity.get().getOtpCode())
                 && passwordHashService.verifyPassword(validateRequest.getMobileNumber(), mobileLoginEntity.get().getPasswordHash())) {

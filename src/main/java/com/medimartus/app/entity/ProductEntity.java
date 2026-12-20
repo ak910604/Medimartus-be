@@ -28,9 +28,9 @@ public class ProductEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
+    @Column(name = "product_id", nullable = false)
     @JsonIgnore
-    private Integer id;
+    private Integer productId;
 
     @CsvBindByName(column = "brand_name")
     @Column(name = "brand_name")

@@ -6,4 +6,7 @@ import lombok.Data;
 public class LoginRequest {
     private String mobileNumber;
     private String token;
+    private String authProvider;
+    private String accessToken;
+    private String email;
 }

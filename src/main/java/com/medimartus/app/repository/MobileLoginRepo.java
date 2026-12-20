@@ -10,4 +10,6 @@ import java.util.Optional;
 @Repository
 public interface MobileLoginRepo extends JpaRepository<MobileLoginEntity, Integer> {
     Optional<MobileLoginEntity> findTop1ByMobileNumberAndOtpExpiresAtAfterOrderByCreatedAtDesc(String mobileNumber, LocalDateTime now);
+
+    MobileLoginEntity findByMobileNumber(String mobileNumber);
 }

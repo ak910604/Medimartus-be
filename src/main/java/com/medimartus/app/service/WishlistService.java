@@ -4,8 +4,10 @@ import com.medimartus.app.dto.wishlists.WishlistItemDto;
 import com.medimartus.app.dto.wishlists.WishlistResponseDto;
 import com.medimartus.app.dto.wishlists.WishlistUpdateRequestDto;
 import com.medimartus.app.entity.ProductEntity;
+import com.medimartus.app.entity.UserEntity;
 import com.medimartus.app.entity.WishlistEntity;
 import com.medimartus.app.repository.ProductRepository;
+import com.medimartus.app.repository.UserRepository;
 import com.medimartus.app.repository.WishlistRepository;
 import com.medimartus.app.utils.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +26,8 @@ public class WishlistService {
     private ProductRepository productRepository;
     @Autowired
     private JwtUtil jwtUtil;
+    @Autowired
+    private UserRepository userRepository;
 
     @Transactional(readOnly = true)
     public WishlistResponseDto getUserWishlist(String authHeader) {
@@ -41,7 +45,7 @@ public class WishlistService {
                 .forEach(w -> {
                     ProductEntity product = w.getProduct();
                     items.add(new WishlistItemDto(
-                            product.getId(),
+                            product.getProductId(),
                             product.getProductName(),
                             product.getShortDescription(),
                             product.getSellingPrice(),
@@ -66,21 +70,23 @@ public class WishlistService {
         switch (operation) {
             case "add" -> {
                 Integer productId = validateAndGetProductId(request);
-                boolean alreadyExists = wishlistRepository.existsByUserIdAndProductId(userId, productId);
+                boolean alreadyExists = wishlistRepository.existsByUserIdAndProduct(userId, productId);
 
                 if (!alreadyExists) {
                     ProductEntity product = productRepository.findById(productId)
                             .orElseThrow(() -> new IllegalArgumentException("Product not found with id: " + productId));
+                    UserEntity userEntity = userRepository.findById(userId)
+                            .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + userId));
 
                     WishlistEntity wishlist = new WishlistEntity();
-                    wishlist.setUserId(userId);
+                    wishlist.setUser(userEntity);
                     wishlist.setProduct(product);
                     wishlistRepository.save(wishlist);
                 }
             }
             case "delete" -> {
                 Integer productId = validateAndGetProductId(request);
-                wishlistRepository.deleteByUserIdAndProductId(userId, productId);
+                wishlistRepository.deleteByUserIdAndProduct(userId, productId);
             }
             case "clear" -> {
                 wishlistRepository.deleteAllByUserId(userId);
@@ -114,7 +120,7 @@ public class WishlistService {
                 .forEach(w -> {
                     ProductEntity product = w.getProduct();
                     items.add(new WishlistItemDto(
-                            product.getId(),
+                            product.getProductId(),
                             product.getProductName(),
                             product.getShortDescription(),
                             product.getSellingPrice(),

@@ -37,11 +37,6 @@ public class LoginController {
         return ResponseEntity.ok(loginService.getLoginData(loginRequest));
     }
 
-    @PostMapping("/validate")
-    public ResponseEntity<String> validate(@RequestBody ValidateRequest validateRequest){
-        return ResponseEntity.ok(mobileLoginService.getAuthenticate(validateRequest));
-    }
-
     @PostMapping("/whatsapp/verify")
     public ResponseEntity<AuthDtos.AuthResponse> verifyWhatsAppOtp(@RequestBody AuthDtos.WhatsAppVerifyRequest request) {
         AuthDtos.AuthResponse response = authService.loginWithWhatsApp(

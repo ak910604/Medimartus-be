@@ -1,7 +1,10 @@
 package com.medimartus.app.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -10,6 +13,9 @@ import java.util.List;
 
 @Data
 @Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "orders")
 public class OrderEntity {
 
@@ -44,5 +50,10 @@ public class OrderEntity {
         if (this.status == null || this.status.isBlank()) {
             this.status = "Placed";
         }
+    }
+
+    public void addOrderItem(OrderItemEntity item) {
+        orderItems.add(item);
+        item.setOrder(this);
     }
 }

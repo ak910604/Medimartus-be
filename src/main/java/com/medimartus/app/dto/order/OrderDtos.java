@@ -1,4 +1,4 @@
-package com.medimartus.app.dto;
+package com.medimartus.app.dto.order;
 
 import java.math.BigDecimal;
 import java.util.List;

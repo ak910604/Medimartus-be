@@ -40,10 +40,6 @@ public class ProductEntity {
     @Column(name = "category")
     private String category;
 
-    @CsvBindByName(column = "body_part")
-    @Column(name = "body_part")
-    private String bodyPart;
-
     @CsvBindByName(column = "heath_issue")
     @Column(name = "heath_issue")
     private String heathIssue;
@@ -80,10 +76,6 @@ public class ProductEntity {
     @Column(name = "expected_delivery_days")
     private Integer expectedDeliveryDays;
 
-    @CsvBindByName(column = "product_details")
-    @Column(name = "product_details", columnDefinition = "TEXT")
-    private String productDetails;
-
     @CsvBindByName(column = "product_key")
     @Column(name = "product_key", columnDefinition = "TEXT", unique = true, nullable = false)
     private String productKey;
@@ -103,10 +95,6 @@ public class ProductEntity {
     @CsvBindByName(column = "pack_type")
     @Column(name = "pack_type")
     private String packType;
-
-    @CsvBindByName(column = "common_health_issue")
-    @Column(name = "common_health_issue")
-    private String commonHealthIssue;
 
     @JsonIgnore
     @CreationTimestamp

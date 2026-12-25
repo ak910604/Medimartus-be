@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: medimartus
+  datasource:
+    url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: AbCd@#123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  # redis configuration
+  cache:
+    cache-name: medi-mart-us
+    type: redis
+    redis:
+      use-key-prefix: true
+      cache-null-values: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      ssl:
+        enabled: false
+      password:
+# cache ttl default 30 & 60 days
+cache:
+  product:
+    ttl: 30
+  normal:
+    ttl: 60
+  hash:
+    key: EHTi7290JIkJHz8ste
+# root starting url
+server:
+  servlet:
+    context-path: /api
+# google captcha
+google:
+  recaptcha:
+    key: 6LfzQksuAAAAAOzofhetVW_lU4CRZclkBHiyx_bT
+    secret: 6LfzQksuAAAAACmSUgl7fK2cGV_8vs7fUa0tDSnv
+    verify-url: https://www.google.com/recaptcha/api/siteverify
+    score-threshold: 0.5 # Used only for reCAPTCHA v3
+  oauth:
+    client-id: 804442252640-tdjou8vrcsak16mnfaqr3eslnheaj9t5.apps.googleusercontent.com
+# jwt token
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration-ms: 86400000

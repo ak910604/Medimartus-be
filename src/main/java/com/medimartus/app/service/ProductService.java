@@ -18,7 +18,7 @@ public class ProductService {
     @Autowired
     private ProductRepository productRepository;
 
-    public @Nullable List<ProductEntity> getPriorityProducts(ProductRequest productRequest) {
+    public @Nullable List<ProductEntity> getPriorityProducts() {
         return productRepository.findAllByPriority(1);
     }
 

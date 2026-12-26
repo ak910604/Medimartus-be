@@ -40,8 +40,8 @@ public class ProductController {
     }
 
     @PostMapping("/priority")
-    public ResponseEntity<List<ProductEntity>> validate(@RequestBody ProductRequest productRequest){
-        return ResponseEntity.ok(productService.getPriorityProducts(productRequest));
+    public ResponseEntity<List<ProductEntity>> validate(){
+        return ResponseEntity.ok(productService.getPriorityProducts());
     }
 
     @GetMapping("/search")

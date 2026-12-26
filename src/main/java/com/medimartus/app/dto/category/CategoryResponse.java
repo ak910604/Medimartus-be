@@ -8,7 +8,7 @@ public class CategoryResponse {
     public record KeyMapResponse(int total, Map<String, String> keyMap) {}
 
     // Output JSON structures
-    public record DataItem(String name, String icon) {}
+    public record DataItem(String name, String key, String icon) {}
 
     public record DataListResponse(int total, List<DataItem> dataList) {}
 }

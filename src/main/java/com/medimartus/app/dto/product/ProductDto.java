@@ -13,4 +13,7 @@ public record ProductDto(
         int rating,
         Integer reviewCount,
         String image
-) {}
+) {
+}
+
+

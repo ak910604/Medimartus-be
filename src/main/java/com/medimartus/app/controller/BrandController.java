@@ -1,6 +1,7 @@
 package com.medimartus.app.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.medimartus.app.dto.category.CategoryResponse;
 import com.medimartus.app.dto.category.DefaultListResponse;
 import com.medimartus.app.service.BrandService;
 import com.medimartus.app.service.ProductCategoryService;
@@ -17,7 +18,7 @@ public class BrandController {
     private BrandService brandService;
 
     @GetMapping("/top")
-    public ResponseEntity<DefaultListResponse> getTopBrand() throws JsonProcessingException {
+    public ResponseEntity<CategoryResponse.DataListResponse> getTopBrand() throws JsonProcessingException {
         return ResponseEntity.ok(brandService.getTopBrand());
     }
 

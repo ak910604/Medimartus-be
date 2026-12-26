@@ -25,13 +25,7 @@ public class HealthIssueService {
 
     public CategoryResponse.DataListResponse getTopHealthIssue() throws JsonProcessingException {
         List<HealthIssueEntity> allHealthIssue = healthIssueDao.getTopHealthIssue();
-        return defaultMapperUtil.convert(allHealthIssue.stream()
-                .collect(Collectors.toMap(
-                        HealthIssueEntity::getHealthValue,
-                        HealthIssueEntity::getHealthKey,
-                        (existing, replacement) -> existing,
-                        LinkedHashMap::new
-                )));
+        return defaultMapperUtil.convertHealth(allHealthIssue);
     }
 
     public DefaultListResponse getAllHealthIssue() throws JsonProcessingException {

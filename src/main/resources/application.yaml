@@ -3,8 +3,8 @@ spring:
     name: medimartus
   datasource:
     url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: app_user
-    password: M#@edi&*M1910
+    username: root
+    password: AbCd@#123!
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     show-sql: true
@@ -23,7 +23,7 @@ spring:
       port: 6379
       ssl:
         enabled: false
-      password: mndnjks78ydshhdjhs98dshnjdndsk098ds9hsnd
+      password:
 # cache ttl default 30 & 60 days
 cache:
   product:
@@ -39,8 +39,8 @@ server:
 # google captcha
 google:
   recaptcha:
-    key: 6LdjRUsuAAAAANHttBeCIioZRsCQ8glp6oaU1ATS
-    secret: 6LdjRUsuAAAAAMwUUk9E-SnZI0SVI1aPyTsBA-xQ
+    key: 6LfzQksuAAAAAOzofhetVW_lU4CRZclkBHiyx_bT
+    secret: 6LfzQksuAAAAACmSUgl7fK2cGV_8vs7fUa0tDSnv
     verify-url: https://www.google.com/recaptcha/api/siteverify
     score-threshold: 0.5 # Used only for reCAPTCHA v3
   oauth:

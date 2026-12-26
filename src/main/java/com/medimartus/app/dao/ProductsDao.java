@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class ProductsDao {
     private final Logger logger = LoggerFactory.getLogger(ProductsDao.class);
@@ -27,16 +29,16 @@ public class ProductsDao {
 
     public ProductEntity getProductByProductKey(String productKey) throws JsonProcessingException {
         logger.info("getProductByProductKey {}", productKey);
-        ProductEntity productEntity = new ProductEntity();
+        Optional<ProductEntity> productEntity = Optional.empty();
         String productData = redisConfig.getDataFromRedis(redisKey+productKey);
         if(null == productData) {
             logger.info("save data to database {}", productKey);
             productEntity = productRepository.findByProductKey(productKey);
-            if(null != productEntity)
+            if(productEntity.isPresent())
                 redisConfig.saveDataToRedis(objectMapperUtil.wrapData(productEntity), redisKey+productKey, productTtl);
         } else {
-            productEntity = objectMapperUtil.unwrapData(productData);
+            productEntity = Optional.of(objectMapperUtil.unwrapData(productData));
         }
-        return productEntity;
+        return productEntity.get();
     }
 }

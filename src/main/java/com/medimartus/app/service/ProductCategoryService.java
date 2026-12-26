@@ -23,13 +23,7 @@ public class ProductCategoryService {
 
     public CategoryResponse.DataListResponse getTopCategory() throws JsonProcessingException {
         List<ProductCategoryEntity> categoryEntities = productCategoryDao.getTopCategory();
-        return defaultMapperUtil.convert(categoryEntities.stream()
-                .collect(Collectors.toMap(
-                        ProductCategoryEntity::getCategoryValue,
-                        ProductCategoryEntity::getCategoryKey,
-                        (existing, replacement) -> existing,
-                        LinkedHashMap::new
-                )));
+        return defaultMapperUtil.convertCategory(categoryEntities);
     }
 
     public DefaultListResponse getAllCategory() throws JsonProcessingException {

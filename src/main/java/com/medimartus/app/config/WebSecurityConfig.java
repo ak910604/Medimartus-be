@@ -28,7 +28,9 @@ public class WebSecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.ASYNC).permitAll()
-                        .requestMatchers("/auth/**", "/carousel", "/products/top", "/products/by-key", "/products/search", "/category/**", "/body/part/**", "/health/issue/**","/brand/**","/reviews/**").permitAll()
+                        .requestMatchers("/auth/**", "/carousel", "/products/top", "/products/by-key", "/products/search",
+                                "/category/**", "/body/part/**",
+                                "/health/issue/**","/brand/**","/reviews/**","/newsletter/**","/products/related/**","/products").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

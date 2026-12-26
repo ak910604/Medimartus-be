@@ -18,6 +18,9 @@ public class HealthIssueEntity {
     @Column(name = "health_value", nullable = false)
     private String healthValue;
 
+    @Column(name = "health_icon", nullable = false)
+    private String healthIcon;
+
     @Column(name = "top_health")
     private boolean topHealth;
 }

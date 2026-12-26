@@ -18,6 +18,9 @@ public class ProductCategoryEntity {
     @Column(name = "category_value", nullable = false)
     private String categoryValue;
 
+    @Column(name = "category_icon", nullable = false)
+    private String categoryIcon;
+
     @Column(name = "top_category")
     private boolean topCategory;
 }

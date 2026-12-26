@@ -2,8 +2,11 @@ package com.medimartus.app.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.medimartus.app.dao.BrandDao;
+import com.medimartus.app.dto.category.CategoryResponse;
 import com.medimartus.app.dto.category.DefaultListResponse;
 import com.medimartus.app.entity.BrandEntity;
+import com.medimartus.app.entity.ProductCategoryEntity;
+import com.medimartus.app.utils.DefaultMapperUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -15,16 +18,12 @@ import java.util.stream.Collectors;
 public class BrandService {
     @Autowired
     private BrandDao brandDao;
-    public DefaultListResponse getTopBrand() throws JsonProcessingException {
+    @Autowired
+    private DefaultMapperUtil defaultMapperUtil;
+
+    public CategoryResponse.DataListResponse getTopBrand() throws JsonProcessingException {
         List<BrandEntity> brandEntities = brandDao.getTopBrand();
-        return new DefaultListResponse(brandEntities.size(), brandEntities.stream()
-                .collect(Collectors.toMap(
-                        BrandEntity::getBrandValue,
-                        BrandEntity::getBrandKey,
-                        (existing, replacement) -> existing,
-                        LinkedHashMap::new
-                ))
-        );
+        return defaultMapperUtil.convertBrand(brandEntities);
     }
 
     public DefaultListResponse getAllBrand() throws JsonProcessingException {

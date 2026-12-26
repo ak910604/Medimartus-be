@@ -1,6 +1,7 @@
 package com.medimartus.app.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.medimartus.app.dto.category.CategoryResponse;
 import com.medimartus.app.dto.category.DefaultListResponse;
 import com.medimartus.app.service.BodyPartService;
 import com.medimartus.app.service.HealthIssueService;
@@ -17,7 +18,7 @@ public class HealthIssueController {
     private HealthIssueService healthIssueService;
 
     @GetMapping("/top")
-    public ResponseEntity<DefaultListResponse> getTopHealthIssue() throws JsonProcessingException {
+    public ResponseEntity<CategoryResponse.DataListResponse> getTopHealthIssue() throws JsonProcessingException {
         return ResponseEntity.ok(healthIssueService.getTopHealthIssue());
     }
 

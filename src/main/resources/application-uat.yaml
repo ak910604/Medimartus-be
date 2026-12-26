@@ -2,9 +2,10 @@ spring:
   application:
     name: medimartus
   datasource:
-    url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: AbCd@#123!
+    datasource:
+      url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      username: app_user
+      password: M#@edi&*M1910
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     show-sql: true
@@ -23,7 +24,7 @@ spring:
       port: 6379
       ssl:
         enabled: false
-      password:
+      password: mndnjks78ydshhdjhs98dshnjdndsk098ds9hsnd
 # cache ttl default 30 & 60 days
 cache:
   product:

@@ -1,6 +1,7 @@
 package com.medimartus.app.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.medimartus.app.dto.category.CategoryResponse;
 import com.medimartus.app.dto.category.DefaultListResponse;
 import com.medimartus.app.service.ProductCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ public class ProductCategoryController {
     private ProductCategoryService productCategoryService;
 
     @GetMapping("/top")
-    public ResponseEntity<DefaultListResponse> getTopProductCategory() throws JsonProcessingException {
+    public ResponseEntity<CategoryResponse.DataListResponse> getTopProductCategory() throws JsonProcessingException {
         return ResponseEntity.ok(productCategoryService.getTopCategory());
     }
 

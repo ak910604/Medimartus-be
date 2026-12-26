@@ -1,6 +1,7 @@
 package com.medimartus.app.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.medimartus.app.dto.product.ProductDto;
 import com.medimartus.app.dto.product.ProductRequest;
 import com.medimartus.app.entity.ProductEntity;
 import com.medimartus.app.service.ProductCsvService;
@@ -39,8 +40,8 @@ public class ProductController {
         ));
     }
 
-    @PostMapping("/priority")
-    public ResponseEntity<List<ProductEntity>> validate(){
+    @GetMapping("/top")
+    public ResponseEntity<List<ProductDto>> validate(){
         return ResponseEntity.ok(productService.getPriorityProducts());
     }
 

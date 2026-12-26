@@ -2,15 +2,16 @@ spring:
   application:
     name: medimartus
   datasource:
-    url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: app_user
-    password: M#@edi&*M1910
+    datasource:
+      url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      username: app_user
+      password: M#@edi&*M1910
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     show-sql: true
     hibernate:
       ddl-auto: validate
-# redis configuration
+  # redis configuration
   cache:
     cache-name: medi-mart-us
     type: redis

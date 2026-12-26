@@ -2,10 +2,9 @@ spring:
   application:
     name: medimartus
   datasource:
-    datasource:
-      url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-      username: app_user
-      password: M#@edi&*M1910
+    url: jdbc:mysql://localhost:3306/medi_mart_us_uat?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: app_user
+    password: M#@edi&*M1910
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     show-sql: true

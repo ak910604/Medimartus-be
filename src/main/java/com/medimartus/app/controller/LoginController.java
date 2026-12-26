@@ -48,7 +48,8 @@ public class LoginController {
 
     @PostMapping("/google")
     public ResponseEntity<AuthDtos.AuthResponse> googleSignIn(@RequestBody AuthDtos.GoogleLoginRequest request) throws Exception {
-        AuthDtos.AuthResponse response = authService.loginWithGoogle(request.idToken());
+        recaptchaService.isValidToken(request.captchaToken());
+        AuthDtos.AuthResponse response = authService.loginWithGoogle(request);
         return ResponseEntity.ok(response);
     }
 }

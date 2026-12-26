@@ -8,7 +8,8 @@ public class AuthDtos {
     ) {}
 
     public record GoogleLoginRequest(
-            String idToken
+            String idToken,
+            String captchaToken
     ) {}
 
     public record AuthResponse(

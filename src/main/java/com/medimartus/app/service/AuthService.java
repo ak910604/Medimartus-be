@@ -45,9 +45,9 @@ public class AuthService {
     }
 
     @Transactional
-    public AuthDtos.AuthResponse loginWithGoogle(String idTokenString) throws Exception {
+    public AuthDtos.AuthResponse loginWithGoogle(AuthDtos.GoogleLoginRequest request) throws Exception {
         // 1. Verify token using your existing GoogleAuthService
-        GoogleIdToken.Payload payload = googleAuthService.verifyToken(idTokenString);
+        GoogleIdToken.Payload payload = googleAuthService.verifyToken(request.idToken());
 
         String googleSub = payload.getSubject();
         String email = payload.getEmail();

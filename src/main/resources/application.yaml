@@ -39,8 +39,8 @@ server:
 # google captcha
 google:
   recaptcha:
-    key: 6LfzQksuAAAAAOzofhetVW_lU4CRZclkBHiyx_bT
-    secret: 6LfzQksuAAAAACmSUgl7fK2cGV_8vs7fUa0tDSnv
+    key: 6LdjRUsuAAAAANHttBeCIioZRsCQ8glp6oaU1ATS
+    secret: 6LdjRUsuAAAAAMwUUk9E-SnZI0SVI1aPyTsBA-xQ
     verify-url: https://www.google.com/recaptcha/api/siteverify
     score-threshold: 0.5 # Used only for reCAPTCHA v3
   oauth:
